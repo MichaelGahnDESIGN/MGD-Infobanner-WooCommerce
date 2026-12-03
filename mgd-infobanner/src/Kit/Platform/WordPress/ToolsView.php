@@ -213,7 +213,11 @@ final class ToolsView
         // Vorschau Menüpunkt wie WP-Admin Menü
         . '.mgd-tools .mgd-tools-preview__menu{display:inline-block;padding:6px 12px;border-radius:6px;font-size:14px;font-weight:600;line-height:1.4}'
         // Links in Karten fest (Divi-Admin färbte sie weiß), fremde WP-Hinweise immer lesbar
-        . '.mgd-tools .mgd-kit-section a:not(.button){color:var(--mgd-tools-link, var(--mgd-ui-accent-text))!important}'
+        . '.mgd-tools .mgd-kit-section a:not(.button):not(.mgd-ui-btn){color:var(--mgd-tools-link, var(--mgd-ui-accent-text))!important}'
+        // WP-Textknöpfe (button-link) nicht WP-Blau, auch im Dunkeln lesbar (Abnahme 1.22.1)
+        . '.mgd-tools .button-link,.mgd-tools .button-link:hover,.mgd-tools .button-link:focus{color:var(--mgd-tools-link, var(--mgd-ui-accent-text))!important}'
+        // Auswahl + Zahlenfelder mind. 44px hoch
+        . '.mgd-tools select,.mgd-tools input[type=number]{min-height:44px}'
         . '.mgd-tools .notice{position:relative;background:var(--mgd-ui-info-bg)!important;border:1px solid var(--mgd-ui-info-border)!important;border-radius:10px}.mgd-tools .notice,.mgd-tools .notice p,.mgd-tools .notice strong{color:var(--mgd-ui-text)!important}.mgd-tools .notice a{color:var(--mgd-ui-info)!important;text-decoration:underline}'
         // Hinweistafeln klar farbig: Info blau (Standard), Warnung gelb, Erfolg grün, Fehler rot
         . '.mgd-tools .notice-warning{background:var(--mgd-ui-warning-bg)!important;border-color:var(--mgd-ui-warning-border)!important}.mgd-tools .notice-success{background:var(--mgd-ui-success-bg)!important;border-color:var(--mgd-ui-success-border)!important}.mgd-tools .notice-error{background:var(--mgd-ui-danger-bg)!important;border-color:var(--mgd-ui-danger-border)!important}'
