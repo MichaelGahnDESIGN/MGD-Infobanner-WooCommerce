@@ -161,7 +161,30 @@
 
     function moveHeads() {
         var edge = topEdge();
-        heads.forEach(function (i) { shift(i, edge === null ? 0 : Math.max(0, Math.round(edge - i.top))); });
+        heads.forEach(function (i) {
+            // absolute Köpfe scrollen mit, da zählt die Stelle auf der Seite
+            var scroll = i.onPage ? window.pageYOffset : 0;
+            shift(i, edge === null ? 0 : Math.max(0, Math.round(edge + scroll - i.top)));
+        });
+    }
+
+    function topHead(r, limit, top) {
+        return r.height > 0 && r.height <= 250 && r.width >= document.documentElement.clientWidth / 2 && top < limit;
+    }
+
+    // Divi Handy/Tablet: Kopf ist nicht fixed sondern absolute
+    function absoluteHeads(limit) {
+        Array.prototype.forEach.call(document.querySelectorAll(HEADERS.join(',')), function (el) {
+            if (window.getComputedStyle(el).position !== 'absolute' || el.querySelector('.mgdib')) { return; }
+            if (heads.some(function (i) { return i.el.contains(el) || el.contains(i.el); })) { return; }
+            var r = el.getBoundingClientRect();
+            var top = r.top + window.pageYOffset;
+            if (top < -1 || !topHead(r, limit, top)) { return; }
+            var i = item(el);
+            i.top = top;
+            i.onPage = true;
+            heads.push(i);
+        });
     }
 
     function liftTop(fresh) {
@@ -171,16 +194,17 @@
         }
         var edge = topEdge();
         if (edge !== null) {
-            var limit = edge;
-            var width = document.documentElement.clientWidth;
+            // Unterkante vom Banner, wenn ganz oben gescrollt
+            var limit = edge + window.pageYOffset;
             fixedIn(0, limit).forEach(function (el) {
                 var r = el.getBoundingClientRect();
                 // nur Kopfleisten, keine Knöpfe oder Popups
-                if (known(heads, el) || !r.height || r.height > 250 || r.width < width / 2 || r.top >= limit) { return; }
+                if (known(heads, el) || !topHead(r, limit, r.top)) { return; }
                 var i = item(el);
                 i.top = r.top;
                 heads.push(i);
             });
+            absoluteHeads(limit);
         }
         moveHeads();
     }
