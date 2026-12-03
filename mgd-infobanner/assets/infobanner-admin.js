@@ -263,4 +263,20 @@
         document.addEventListener('click', place);
         place();
     }
+
+    /* Handy: Shift+Tab, Feld nicht hinter der klebenden Vorschau */
+    var tabbed = false;
+    document.addEventListener('keydown', function (e) { tabbed = e.key === 'Tab'; }, true);
+    document.addEventListener('pointerdown', function () { tabbed = false; }, true);
+    document.addEventListener('focusin', function (e) {
+        var t = e.target;
+        var card = tabbed && t.closest && t.closest('.mgdib-editor');
+        var stick = card && card.querySelector('.mgdib-stick');
+        // nur Felder die im Formular nach der Vorschau kommen
+        if (!stick || !(stick.compareDocumentPosition(t) & 4) || stick.contains(t) || getComputedStyle(stick).position !== 'sticky') { return; }
+        window.requestAnimationFrame(function () {
+            var hidden = stick.getBoundingClientRect().bottom + 8 - t.getBoundingClientRect().top;
+            if (hidden > 0) { window.scrollBy({ top: -hidden, behavior: 'instant' }); }
+        });
+    });
 }());

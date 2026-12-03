@@ -23,10 +23,10 @@
 .mgd-ui .mgdib-howto code{background:var(--mgd-ui-surface-2);color:var(--mgd-ui-text);padding:2px 6px;border-radius:6px;user-select:all;}
 .mgd-ui .mgdib-actions{display:flex;gap:12px;flex-wrap:wrap;}
 .mgd-ui .mgdib-sr{position:absolute;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);}
-.mgd-ui :is(input,select,textarea,summary):focus-visible{outline:3px solid #ffbf47;outline-offset:2px;}
+.mgd-ui :is(input,select,textarea,summary):focus-visible{outline:3px solid var(--mgd-ui-danger,#c4121a);outline-offset:2px;}
 @media (max-width:782px){.mgd-ui .mgdib-actions .mgd-ui-btn{width:100%;}}
 /* fremde Hinweise: heller Kasten, also dunkle Links */
-.mgd-ui .notice a,.mgd-ui .notice a:visited{color:#0a4b78!important;}
+.mgd-ui .notice a,.mgd-ui .notice a:visited{color:#1a1a1a!important;text-decoration:underline;}
 /* Banner Übersicht Tabelle */
 .mgd-ui .mgdib-editors{display:flex;flex-direction:column;}
 .mgd-ui .mgdib-back{display:none;}
