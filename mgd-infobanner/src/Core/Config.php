@@ -9,10 +9,12 @@ namespace Mgd\Infobanner\Core;
  */
 final class Config
 {
-    public const MAX_BANNERS = 10;
+    public const MAX_BANNERS = 25;
 
     public const POSITIONS = ['above_footer', 'below_header', 'top', 'bottom_fixed', 'none'];
-    public const VISIBILITY = ['all', 'home', 'no_checkout'];
+    // Seitentypen für "hier zeigen" / "hier nie zeigen"
+    public const PAGES = ['home', 'product', 'category', 'content', 'account', 'checkout'];
+    private const MAX_PATHS = 30;
     public const LAYOUTS = ['center', 'left', 'split', 'stack'];
     public const GRADIENTS = ['none', 'middle', 'horizontal', 'diagonal', 'vertical'];
 
@@ -29,7 +31,10 @@ final class Config
             'name' => '',
             'active' => false,
             'position' => 'above_footer',
-            'visibility' => 'all',
+            'show_on' => ['all'],
+            'show_paths' => '',
+            'hide_on' => [],
+            'hide_paths' => '',
             'layout' => 'center',
             'prefix' => '',
             'text' => '',
@@ -77,7 +82,21 @@ final class Config
             $out[$key] = self::bool($in[$key] ?? $d[$key]);
         }
         $out['position'] = self::choice($in['position'] ?? '', self::POSITIONS, $d['position']);
-        $out['visibility'] = self::choice($in['visibility'] ?? '', self::VISIBILITY, $d['visibility']);
+        // alte Einstellung aus 1.0 / 1.1 umrechnen
+        if (!array_key_exists('show_on', $in)) {
+            $old = $in['visibility'] ?? '';
+            $in['show_on'] = $old === 'home' ? ['home'] : ['all'];
+            if ($old === 'no_checkout') {
+                $in['hide_on'] = ['checkout'];
+            }
+        }
+        $out['show_paths'] = self::paths($in['show_paths'] ?? '');
+        $out['hide_paths'] = self::paths($in['hide_paths'] ?? '');
+        $out['hide_on'] = self::pages($in['hide_on'] ?? []);
+        $out['show_on'] = self::pages($in['show_on'], true);
+        if (in_array('all', $out['show_on'], true) || ($out['show_on'] === [] && $out['show_paths'] === '')) {
+            $out['show_on'] = ['all'];
+        }
         $out['layout'] = self::choice($in['layout'] ?? '', self::LAYOUTS, $d['layout']);
         $out['gradient'] = self::choice($in['gradient'] ?? '', self::GRADIENTS, $d['gradient']);
         foreach (['color1', 'color2', 'text_color', 'button_bg', 'button_color'] as $key) {
@@ -118,6 +137,125 @@ final class Config
         }
 
         return $out;
+    }
+
+    /** @return list<string> */
+    private static function pages(mixed $value, bool $withAll = false): array
+    {
+        $allowed = $withAll ? array_merge(['all'], self::PAGES) : self::PAGES;
+
+        return array_values(array_intersect($allowed, array_filter(is_array($value) ? $value : [], 'is_string')));
+    }
+
+    /**
+     * Bestimmte Seiten: eine Adresse pro Zeile, wird zu /pfad (Stern erlaubt)
+     */
+    public static function paths(mixed $value): string
+    {
+        if (!is_string($value) || strlen($value) > 8000 || !mb_check_encoding($value, 'UTF-8')) {
+            return '';
+        }
+        $out = [];
+        foreach (preg_split('/[\r\n]+/', $value) ?: [] as $line) {
+            $line = trim($line);
+            // ganze Adresse kopiert > Domain weg
+            if (preg_match('~^(?:https?://|www\.)[^/?#]*(.*)$~i', $line, $m) === 1) {
+                $line = $m[1] === '' ? '/' : $m[1];
+            }
+            $line = explode('#', $line)[0];
+            if ($line === '' || preg_match('/[\s\p{Cc}"<>\\\\`]/u', $line) === 1) {
+                continue;
+            }
+            $line = mb_substr('/' . ltrim($line, '/'), 0, 200);
+            $out[$line] = true;
+            if (count($out) >= self::MAX_PATHS) {
+                break;
+            }
+        }
+
+        return implode("\n", array_keys($out));
+    }
+
+    /** Adresse ohne den Unterordner vom Shop */
+    public static function relativePath(string $uri, string $base): string
+    {
+        $base = rtrim($base, '/');
+        if ($base !== '' && ($uri === $base || str_starts_with($uri, $base . '/') || str_starts_with($uri, $base . '?'))) {
+            $uri = substr($uri, strlen($base));
+        }
+
+        return '/' . ltrim($uri, '/');
+    }
+
+    /** passt der Pfad zu einer der Zeilen? */
+    public static function pathMatches(string $list, string $path): bool
+    {
+        if ($list === '' || $path === '') {
+            return false;
+        }
+        $norm = static function (string $p): string {
+            [$a, $q] = explode('?', $p, 2) + [1 => ''];
+            $a = rtrim(mb_strtolower(rawurldecode($a)), '/');
+
+            return ($a === '' ? '/' : $a) . ($q === '' ? '' : '?' . mb_strtolower(rawurldecode($q)));
+        };
+        $full = $norm($path);
+        foreach (explode("\n", $list) as $line) {
+            $want = $norm($line);
+            $have = str_contains($want, '?') ? $full : explode('?', $full, 2)[0];
+            if (str_ends_with($want, '/*')) {
+                $base = substr($want, 0, -2);
+                if ($have === ($base === '' ? '/' : $base) || str_starts_with($have, $base . '/')) {
+                    return true;
+                }
+                continue;
+            }
+            if (!str_contains($want, '*')) {
+                if ($have === $want) {
+                    return true;
+                }
+                continue;
+            }
+            // Sterne dazwischen: Stücke der Reihe nach suchen (kein Regex, nix kann hängen)
+            $parts = explode('*', $want);
+            $first = array_shift($parts);
+            $last = array_pop($parts);
+            if (!str_starts_with($have, $first)) {
+                continue;
+            }
+            $pos = strlen($first);
+            foreach ($parts as $part) {
+                $at = $part === '' ? $pos : strpos($have, $part, $pos);
+                if ($at === false) {
+                    continue 2;
+                }
+                $pos = $at + strlen($part);
+            }
+            if (strlen($have) - strlen($last) >= $pos && str_ends_with($have, $last)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Gehört das Banner auf diese Seite? Ausschluss gewinnt
+     *
+     * @param array<string,mixed> $banner schon gesäubert
+     * @param array{types?:list<string>,path?:string} $page
+     */
+    public static function onPage(array $banner, array $page): bool
+    {
+        $types = $page['types'] ?? [];
+        $path = $page['path'] ?? '';
+        if (array_intersect($banner['hide_on'], $types) !== [] || self::pathMatches($banner['hide_paths'], $path)) {
+            return false;
+        }
+
+        return in_array('all', $banner['show_on'], true)
+            || array_intersect($banner['show_on'], $types) !== []
+            || self::pathMatches($banner['show_paths'], $path);
     }
 
     public static function id(mixed $value): string

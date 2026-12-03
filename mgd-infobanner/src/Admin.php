@@ -28,12 +28,17 @@ final class Admin
         check_admin_referer(self::ACTION);
         $post = wp_unslash($_POST);
         $post = is_array($post) ? $post : [];
-        Banners::save([
-            'banners' => AdminForm::fromPost($post),
-            'sel_header' => $post['sel_header'] ?? '',
-            'sel_footer' => $post['sel_footer'] ?? '',
-        ]);
-        wp_safe_redirect(add_query_arg(['page' => self::PAGE, 'mgdib' => 'ok'], admin_url('admin.php')));
+        $args = ['page' => self::PAGE, 'mgdib' => 'cut'];
+        if (AdminForm::complete($post)) {
+            $banners = AdminForm::fromPost($post);
+            Banners::save([
+                'banners' => $banners,
+                'sel_header' => $post['sel_header'] ?? '',
+                'sel_footer' => $post['sel_footer'] ?? '',
+            ]);
+            $args = ['page' => self::PAGE, 'mgdib' => 'ok', 'banner' => AdminForm::openId($post, $banners)];
+        }
+        wp_safe_redirect(add_query_arg(array_filter($args), admin_url('admin.php')));
         exit;
     }
 
@@ -47,8 +52,11 @@ final class Admin
         echo '<link rel="stylesheet" href="' . esc_url(plugins_url('assets/infobanner.css', MAIN_FILE) . '?v=' . VERSION) . '">';
         echo '<div class="wrap mgd-ui"><div class="mgd-ui-head"><div><h1>Infobanner</h1><p>Hinweis-Zeilen mit Text und Knopf, überall auf deiner Seite.</p></div>'
             . Look::modeSwitch() . '</div><hr class="wp-header-end">'; // fremde WP Hinweise landen hier drunter
-        if (isset($_GET['mgdib'])) { // phpcs:ignore -- nur Anzeige
+        $msg = isset($_GET['mgdib']) ? sanitize_key(wp_unslash($_GET['mgdib'])) : ''; // phpcs:ignore -- nur Anzeige
+        if ($msg === 'ok') {
             echo '<p class="mgd-ui-hint" role="status">Gespeichert. Tipp: Nutzt du ein Cache-Plugin, leere einmal den Cache.</p>';
+        } elseif ($msg === 'cut') {
+            echo '<p class="mgd-ui-wait" role="alert">Nicht gespeichert: Der Server hat nicht alle Felder bekommen (PHP-Einstellung max_input_vars). Deine Banner sind unverändert.</p>';
         }
 
         $hidden = '<input type="hidden" name="action" value="' . esc_attr(self::ACTION) . '">'
@@ -59,7 +67,8 @@ final class Admin
             $hidden,
             static fn (string $id): string => 'Selbst platzieren: Shortcode <code>[mgd_infobanner id="' . esc_html($id) . '"]</code> in eine Seite oder ein Modul einfügen.',
             AdminForm::selectorCard($data['sel_header'], $data['sel_footer']),
-            wp_timezone()
+            wp_timezone(),
+            isset($_GET['banner']) ? sanitize_key(wp_unslash($_GET['banner'])) : '' // phpcs:ignore -- nur Anzeige
         );
         echo '</div><script src="' . esc_url(plugins_url('assets/infobanner-admin.js', MAIN_FILE) . '?v=' . VERSION) . '" defer></script>'; // phpcs:ignore
     }

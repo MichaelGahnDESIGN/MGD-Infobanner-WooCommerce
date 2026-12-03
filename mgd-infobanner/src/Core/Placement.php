@@ -11,16 +11,17 @@ final class Placement
 {
     /**
      * @param list<array<string,mixed>> $banners
+     * @param array{types?:list<string>,path?:string} $page was ist das für eine Seite
      * @return array<string,string> Position => fertiges HTML
      */
-    public static function collect(array $banners, bool $isHome, bool $isCheckout, ?int $now = null, ?\DateTimeZone $zone = null): array
+    public static function collect(array $banners, array $page, ?int $now = null, ?\DateTimeZone $zone = null): array
     {
         $out = [];
         foreach (Config::sanitizeList($banners) as $b) {
             if (!$b['active'] || $b['position'] === 'none') {
                 continue;
             }
-            if (($b['visibility'] === 'home' && !$isHome) || ($b['visibility'] === 'no_checkout' && $isCheckout)) {
+            if (!Config::onPage($b, $page)) {
                 continue;
             }
             $html = Renderer::render($b, true, $now, $zone);

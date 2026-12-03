@@ -28,10 +28,27 @@ Du kannst einstellen:
 ## Weg 1: Banner auf allen Seiten
 
 1. Öffne **MGD Tools → MGD Infobanner**.
-2. Das Beispiel ist schon ausgefüllt. Ändere Text und Link.
+2. Klicke beim Banner auf **Bearbeiten** (beim ersten Mal auf **Banner hinzufügen**). Das Beispiel ist schon ausgefüllt: Ändere Text und Link.
 3. Setze den Haken bei **Banner anzeigen**, wähle den Platz und klicke auf **Speichern**.
 
-Du kannst bis zu 10 Banner anlegen.
+Du kannst bis zu 25 Banner anlegen.
+
+## Die Banner-Übersicht
+
+- Jede Zeile zeigt eine kleine Vorschau, den Status, den Platz, die Seiten und den Zeitraum.
+- **Bearbeiten** öffnet das Banner. Mit **Zurück zur Übersicht** kommst du wieder zurück.
+- **Duplizieren** legt eine Kopie an. Die Kopie ist zuerst ausgeschaltet.
+- **Löschen** fragt vorher nach.
+- Oben kannst du **suchen** und nach Status oder Platz **filtern**.
+- Mehrere auf einmal: Haken bei **Auswählen** setzen, dann unten **Einschalten**, **Ausschalten** oder **Ausgewählte löschen**.
+- Die **Live-Vorschau** beim Bearbeiten zeigt jede Änderung sofort. Im Shop gilt sie erst nach **Speichern**.
+
+## Auf welchen Seiten erscheint das Banner?
+
+1. Links bei **Hier zeigen** hakst du an, was du willst. Mehrere Haken sind erlaubt: Startseite, Artikel-Seiten, Kategorie-Seiten, Inhaltsseiten, Kundenkonto, Warenkorb und Kasse.
+2. Nur auf bestimmten Seiten? Hake **Alle Seiten** ab und schreibe die Adressen untereinander, zum Beispiel `/kontakt`.
+3. Alles unter einem Ordner: Stern ans Ende, zum Beispiel `/sale/*`.
+4. Bei **Hier nie zeigen** schließt du Seiten aus. Ausschließen gewinnt immer.
 
 ## Weg 2: Banner an einer bestimmten Stelle (Shortcode)
 

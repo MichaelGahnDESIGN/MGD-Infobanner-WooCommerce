@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Mgd\Infobanner;
 
+use Mgd\Infobanner\Core\Config;
 use Mgd\Infobanner\Core\Placement;
 
 /**
@@ -38,11 +39,29 @@ final class Frontend
     private static function parts(): array
     {
         if (self::$parts === null) {
-            $checkout = (function_exists('is_checkout') && is_checkout()) || (function_exists('is_cart') && is_cart());
-            self::$parts = Placement::collect(Banners::load()['banners'], is_front_page(), $checkout, time(), wp_timezone());
+            self::$parts = Placement::collect(Banners::load()['banners'], self::page(), time(), wp_timezone());
         }
 
         return self::$parts;
+    }
+
+    /** was ist das für eine Seite, geht auch ohne WooCommerce @return array{types:list<string>,path:string} */
+    private static function page(): array
+    {
+        $woo = static fn (string $f): bool => function_exists($f) && $f();
+        $checkout = $woo('is_cart') || $woo('is_checkout');
+        $account = $woo('is_account_page');
+        $types = array_keys(array_filter([
+            'home' => is_front_page(),
+            'product' => is_singular('product'),
+            'category' => $woo('is_shop') || $woo('is_product_taxonomy') || is_category() || is_tag(),
+            'content' => is_page() && !is_front_page() && !$checkout && !$account,
+            'account' => $account,
+            'checkout' => $checkout,
+        ]));
+        $uri = isset($_SERVER['REQUEST_URI']) ? (string) wp_unslash($_SERVER['REQUEST_URI']) : '/'; // phpcs:ignore -- nur Vergleich
+
+        return ['types' => $types, 'path' => Config::relativePath($uri, (string) wp_parse_url(home_url('/'), PHP_URL_PATH))];
     }
 
     public static function top(): void

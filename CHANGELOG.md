@@ -1,5 +1,12 @@
 # Änderungen
 
+## [1.2.0] - 2026-12-03
+
+- Neu: Banner-Übersicht als Tabelle mit kleiner Vorschau, Suche, Filtern, Duplizieren und Mehrfach-Auswahl. Löschen mit Nachfrage (statt Häkchen).
+- Neu: Die Vorschau im Backend ändert sich sofort bei Farbvorlage und Farben und bleibt beim Scrollen oben stehen.
+- Neu: Viel genauere Seiten-Auswahl: mehrere Seitenarten gleichzeitig (Startseite, Artikel, Kategorien, Inhaltsseiten, Kundenkonto, Warenkorb und Kasse), bestimmte Seiten zeigen oder ausschließen. Die alte Einstellung wird übernommen.
+- Mehr Platz: bis zu 25 Banner.
+
 ## [1.1.0] - 2026-12-03
 
 - Neu: Zeitraum je Banner („Zeigen ab“ und „Zeigen bis“). Beide leer = dauerhaft.
