@@ -6,6 +6,8 @@
 - Neu: Die Vorschau im Backend ändert sich sofort bei Farbvorlage und Farben und bleibt beim Scrollen oben stehen.
 - Neu: Viel genauere Seiten-Auswahl: mehrere Seitenarten gleichzeitig (Startseite, Artikel, Kategorien, Inhaltsseiten, Kundenkonto, Warenkorb und Kasse), bestimmte Seiten zeigen oder ausschließen. Die alte Einstellung wird übernommen.
 - Mehr Platz: bis zu 25 Banner.
+- Behoben: Das Banner „Ganz oben“ war bei Divi auf Handy und Tablet hinter dem Menü versteckt.
+- Behoben: Ein Zeitraum mit unsinniger Zeitzone wird jetzt abgewiesen.
 
 ## [1.1.0] - 2026-12-03
 
