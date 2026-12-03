@@ -128,7 +128,7 @@ $tz = new DateTimeZone('Europe/Berlin');
 $ok(Config::date('2026-12-05T10:30') === '2026-12-05T10:30' && Config::date('2026-12-05 10:30:00') === '2026-12-05T10:30', 'Datum Formular');
 $ok(Config::date('05.12.2026 10:30 Uhr') === '2026-12-05T10:30' && Config::date('5.12.2026') === '2026-12-05T00:00' && Config::date('2026-12-31', true) === '2026-12-31T23:59', 'Datum deutsch / nur Tag');
 $ok(Config::date('2026-12-05T09:00:00.000+00:00') === '2026-12-05T09:00+00:00', 'Datum Shopware');
-foreach (['morgen', '31.02.2026', '2026-13-01', '2026-12-05T25:00', '1999-01-01', '"><b>', ['x']] as $bad) {
+foreach (['morgen', '31.02.2026', '2026-13-01', '2026-12-05T25:00', '1999-01-01', '"><b>', ['x'], '2026-12-05T10:00+99:99', '2026-12-05T10:00:00-88:00'] as $bad) {
     $ok(Config::date($bad) === '', 'Datum abgelehnt: ' . json_encode($bad));
 }
 $ok(Config::timestamp('2026-12-05T10:00', $tz) === Config::timestamp('2026-12-05T09:00+00:00', $tz), 'Zeitzone');

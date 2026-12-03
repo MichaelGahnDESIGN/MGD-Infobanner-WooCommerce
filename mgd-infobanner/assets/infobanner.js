@@ -171,7 +171,7 @@
         }
         var edge = topEdge();
         if (edge !== null) {
-            var limit = edge + window.pageYOffset;
+            var limit = edge;
             var width = document.documentElement.clientWidth;
             fixedIn(0, limit).forEach(function (el) {
                 var r = el.getBoundingClientRect();

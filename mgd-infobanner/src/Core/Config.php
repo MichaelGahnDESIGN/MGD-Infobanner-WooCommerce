@@ -364,7 +364,10 @@ final class Config
             return '';
         }
 
-        return sprintf('%04d-%02d-%02dT%02d:%02d', $y, $mon, $day, $h, $min) . $zone;
+        $out = sprintf('%04d-%02d-%02dT%02d:%02d', $y, $mon, $day, $h, $min) . $zone;
+
+        // Quatsch Zeitzone wie +99:99 > weg, sonst Banner fuer immer an
+        return self::timestamp($out) === null ? '' : $out;
     }
 
     // Unix Zeit, ohne Zeitzone im Wert gilt die vom Shop
