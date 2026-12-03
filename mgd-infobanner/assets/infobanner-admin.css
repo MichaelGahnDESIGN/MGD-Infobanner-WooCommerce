@@ -25,8 +25,8 @@
 .mgd-ui .mgdib-sr{position:absolute;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);}
 .mgd-ui :is(input,select,textarea,summary):focus-visible{outline:3px solid var(--mgd-ui-danger,#c4121a);outline-offset:2px;}
 @media (max-width:782px){.mgd-ui .mgdib-actions .mgd-ui-btn{width:100%;}}
-/* fremde Hinweise: heller Kasten, also dunkle Links */
-.mgd-ui .notice a,.mgd-ui .notice a:visited{color:#1a1a1a!important;text-decoration:underline;}
+/* Hinweis Links nur unterstrichen, Farbe macht der Baukasten (hell+dunkel) */
+.mgd-ui .notice a{text-decoration:underline;}
 /* Banner Übersicht Tabelle */
 .mgd-ui .mgdib-editors{display:flex;flex-direction:column;}
 .mgd-ui .mgdib-back{display:none;}
