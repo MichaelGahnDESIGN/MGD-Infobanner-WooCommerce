@@ -58,7 +58,7 @@
                 });
             }
         });
-        Array.prototype.forEach.call(document.querySelectorAll('[data-mgdib-slot]'), place);
+        Array.prototype.forEach.call(document.querySelectorAll('.mgdib-slot[data-mgdib-slot]'), place);
     }
 
     if (document.readyState === 'loading') {
