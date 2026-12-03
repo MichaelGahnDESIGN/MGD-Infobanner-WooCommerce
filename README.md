@@ -1,0 +1,91 @@
+# MGD Infobanner für WooCommerce und WordPress
+
+Ein Plugin von Michael Gahn DESIGN. Du brauchst WordPress ab Version 6.5 und PHP ab Version 8.1.
+WooCommerce ist möglich, aber keine Pflicht.
+
+## Was ist das?
+
+Eine **farbige Hinweis-Zeile** für deinen Shop: ein fetter Anfang, ein Text und auf Wunsch ein Knopf.
+
+Beispiel: **Neues System:** Da können noch Fehler passieren. Ist dir etwas aufgefallen, sag uns kurz Bescheid. `[Support]`
+
+![So sieht das Banner aus](docs/vorschau.png)
+
+Du kannst einstellen:
+
+- Text und fetten Anfang
+- Knopf: Beschriftung und Link (ohne Beschriftung gibt es keinen Knopf)
+- Hintergrundfarbe (auch als Verlauf), Schriftfarbe und Knopf-Farben, oder eine fertige Farbvorlage
+- Anordnung: mittig, links, Text links und Knopf rechts, oder untereinander
+- ob Besucher das Banner schließen dürfen
+
+## Installieren
+
+1. Lade die Datei `mgd-infobanner-1.0.0.zip` herunter: https://github.com/MichaelGahnDESIGN/MGD-Infobanner-WooCommerce/releases
+2. Öffne im WordPress-Admin **Plugins → Neues Plugin hinzufügen → Plugin hochladen**.
+3. Wähle die ZIP-Datei aus, klicke auf **Jetzt installieren** und dann auf **Aktivieren**.
+
+## Weg 1: Banner auf allen Seiten
+
+1. Öffne **MGD Tools → MGD Infobanner**.
+2. Das Beispiel ist schon ausgefüllt. Ändere Text und Link.
+3. Setze den Haken bei **Banner anzeigen**, wähle den Platz und klicke auf **Speichern**.
+
+Du kannst bis zu 10 Banner anlegen.
+
+## Weg 2: Banner an einer bestimmten Stelle (Shortcode)
+
+Ein Shortcode ist ein kurzer Befehl in eckigen Klammern, den du in eine Seite schreibst.
+
+Ein gespeichertes (aktives) Banner:
+
+```
+[mgd_infobanner id="1"]
+```
+
+Ein eigenes Banner direkt im Befehl:
+
+```
+[mgd_infobanner titel="Neu:" text="Wir liefern jetzt auch samstags." button="Mehr" link="/lieferung" vorlage="blau"]
+```
+
+| Angabe | Bedeutung |
+|---|---|
+| `titel` | fetter Anfang |
+| `text` | Text |
+| `button`, `link` | Knopf-Beschriftung und Ziel |
+| `neuertab`, `schliessbar` | `ja` oder `nein` |
+| `layout` | `mittig`, `links`, `geteilt`, `untereinander` |
+| `vorlage` | `orange`, `anthrazit`, `blau`, `gruen`, `rot`, `hell` |
+| `verlauf` | `kein`, `mitte`, `quer`, `schraeg`, `hoch` |
+| `farbe`, `farbe2`, `schrift`, `knopf`, `knopfschrift` | eigene Farben, zum Beispiel `#ff7a00` |
+
+## Welche Links sind erlaubt?
+
+| Das schreibst du | Beispiel |
+|---|---|
+| ganze Adresse | `https://www.dein-shop.de/kontakt` |
+| Seite im eigenen Shop | `/kontakt` |
+| E-Mail | `mailto:info@dein-shop.de` |
+| Telefon | `tel:+49123456789` |
+
+Alles andere wird aus Sicherheitsgründen nicht übernommen. Dann erscheint kein Knopf.
+
+## Aktualisieren
+
+Neue Versionen zeigt WordPress unter **Plugins** an. Klicke auf **Jetzt aktualisieren**.
+Vor der Installation wird die Datei geprüft (Größe und Prüfsumme).
+
+## Datenschutz
+
+Das Plugin meldet sich einmal bei theme.michael-gahn.de an und danach höchstens einmal am Tag.
+Gesendet werden nur: Plugin-Name, Version, Shopsystem, die Domain deines Shops und eine zufällige Installations-ID.
+Du kannst das jederzeit abschalten (Schalter „Installation melden“ unter MGD Tools → Übersicht und Updates). Das Plugin funktioniert dann genauso weiter.
+
+Schließt ein Besucher ein Banner, merkt sich das nur sein eigener Browser. Es wird kein Cookie gesetzt und nichts gesendet.
+
+Löschst du das Plugin, werden seine Banner und der Eintrag auf theme.michael-gahn.de gelöscht.
+
+## Änderungen
+
+Alle Änderungen stehen in [CHANGELOG.md](CHANGELOG.md). Mehr zur Update-Seite: [docs/HANDBUCH.md](docs/HANDBUCH.md).

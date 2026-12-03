@@ -1,0 +1,35 @@
+/* Info Banner Grundgerüst */
+.mgdib{position:relative;display:block;width:100%;box-sizing:border-box;margin:0;padding:14px 20px;background-color:var(--mgdib-bg,#ff9d24);background-image:var(--mgdib-img,none);color:var(--mgdib-fg,#1a1a2b);font-size:16px;line-height:1.5;clear:both;}
+.mgdib *{box-sizing:border-box;}
+.mgdib .mgdib__in{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 24px;max-width:1280px;margin:0 auto;}
+.mgdib p.mgdib__text{margin:0;padding:0;color:var(--mgdib-fg,#1a1a2b);font:inherit;text-align:center;overflow-wrap:anywhere;min-width:0;}
+.mgdib strong.mgdib__prefix{font-weight:700;color:inherit;}
+/*Pill Button  */
+.mgdib a.mgdib__btn{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;max-width:100%;min-height:44px;margin:0;padding:8px 28px;border:2px solid var(--mgdib-btn-bg,#1a1a2b);border-radius:999px;background:var(--mgdib-btn-bg,#1a1a2b);color:var(--mgdib-btn-fg,#fff);font-size:15px;font-weight:700;line-height:1.3;text-align:center;text-decoration:none;overflow-wrap:anywhere;box-shadow:0 2px 6px rgba(0,0,0,.18);transition:transform .15s ease,box-shadow .15s ease;}
+.mgdib a.mgdib__btn:hover{color:var(--mgdib-btn-fg,#fff);text-decoration:underline;transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.28);}
+.mgdib a.mgdib__btn:focus-visible,.mgdib button.mgdib__close:focus-visible{outline:3px solid var(--mgdib-fg,#1a1a2b);outline-offset:3px;}
+.mgdib .mgdib__sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+/* Layouts */
+.mgdib--left .mgdib__in{justify-content:flex-start;}
+.mgdib--left p.mgdib__text,.mgdib--split p.mgdib__text{text-align:left;}
+.mgdib--split .mgdib__in{justify-content:space-between;}
+.mgdib--split p.mgdib__text{flex:1 1 280px;}
+.mgdib--stack .mgdib__in{flex-direction:column;}
+/* Schliessen Kreuz */
+.mgdib--closable{padding-right:64px;padding-left:64px;}
+.mgdib button.mgdib__close{position:absolute;top:50%;right:10px;transform:translateY(-50%);width:44px;height:44px;margin:0;padding:0;border:0;border-radius:999px;background:transparent;color:var(--mgdib-fg,#1a1a2b);font-size:28px;line-height:1;cursor:pointer;}
+.mgdib button.mgdib__close:hover{background:rgba(127,127,127,.22);}
+.mgdib[hidden]{display:none;}
+/* unten festgeklebt */
+.mgdib-dock{position:fixed;left:0;right:0;bottom:0;z-index:9990;max-height:60vh;overflow:auto;box-shadow:0 -4px 18px rgba(0,0,0,.2);}
+@media (max-width:600px){
+.mgdib{padding:14px 14px;font-size:15px;}
+.mgdib .mgdib__in{flex-direction:column;gap:10px;}
+.mgdib p.mgdib__text,.mgdib--left p.mgdib__text,.mgdib--split p.mgdib__text{flex:0 1 auto;text-align:center;}
+.mgdib--closable{padding-top:52px;padding-right:14px;padding-left:14px;}
+.mgdib button.mgdib__close{top:4px;right:4px;transform:none;}
+}
+@media (prefers-reduced-motion:reduce){.mgdib a.mgdib__btn{transition:none;}.mgdib a.mgdib__btn:hover{transform:none;}}
+@media print{.mgdib,.mgdib-dock{display:none !important;}}
+/* direkt am Footer, kein Spalt vom Theme */
+[data-mgdib-slot="above_footer"]+footer,.mgdib[data-mgdib-pos="above_footer"]+footer{margin-top:0!important;}

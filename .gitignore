@@ -1,0 +1,8 @@
+.env
+.env.*
+*.zip
+*.pem
+*.key
+vendor/
+node_modules/
+.DS_Store

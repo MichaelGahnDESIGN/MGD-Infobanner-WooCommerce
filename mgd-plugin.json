@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "platform": "wordpress",
+  "channel": "github",
+  "externalCatalog": true,
+  "runtime": "mgd-infobanner",
+  "packageRoot": "mgd-infobanner",
+  "icon": "mgd-infobanner/assets/mgd-plugin-icon.svg",
+  "readme": "README.md",
+  "changelog": "CHANGELOG.md",
+  "documentation": "docs/HANDBUCH.md"
+}
