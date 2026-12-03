@@ -13,7 +13,7 @@
 /* Knopffarbe in Vorschau nicht vom Backend Link Stil klauen lassen */
 .mgd-ui .mgdib-preview .mgdib a.mgdib__btn{color:var(--mgdib-btn-fg,#fff)!important;}
 .mgd-ui .mgdib-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;}
-.mgd-ui .mgdib-grid label{display:flex;flex-direction:column;gap:6px;margin:0;color:var(--mgd-ui-text);min-width:0;}
+.mgd-ui .mgdib-grid label{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin:0;color:var(--mgd-ui-text);min-width:0;}
 .mgd-ui .mgdib-grid .mgdib-wide{grid-column:1/-1;}
 .mgd-ui .mgdib-grid input[type=text],.mgd-ui .mgdib-grid input[type=datetime-local],.mgd-ui .mgdib-grid select,.mgd-ui .mgdib-grid textarea{width:100%;max-width:100%;min-height:44px;margin:0;padding:8px 12px;border:1px solid var(--mgd-ui-border);border-radius:var(--mgd-ui-radius-md,10px);background:var(--mgd-ui-bg);color:var(--mgd-ui-text);font:inherit;box-sizing:border-box;}
 .mgd-ui .mgdib-grid input[type=color]{width:88px;height:44px;padding:4px;border:1px solid var(--mgd-ui-border);border-radius:var(--mgd-ui-radius-md,10px);background:var(--mgd-ui-bg);}
@@ -36,7 +36,7 @@
 .mgd-ui .mgdib-overview__head{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:16px;}
 .mgd-ui .mgdib-overview__head h2{margin:0;}
 .mgd-ui .mgdib-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;}
-.mgd-ui .mgdib-tools label{display:flex;flex-direction:column;gap:6px;margin:0;color:var(--mgd-ui-text);min-width:0;}
+.mgd-ui .mgdib-tools label{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin:0;color:var(--mgd-ui-text);min-width:0;}
 .mgd-ui .mgdib-tools :is(input,select),.mgd-ui .mgdib-area textarea{width:100%;max-width:100%;min-height:44px;margin:0;padding:8px 12px;border:1px solid var(--mgd-ui-border);border-radius:var(--mgd-ui-radius-md,10px);background:var(--mgd-ui-bg);color:var(--mgd-ui-text);font:inherit;box-sizing:border-box;}
 .mgd-ui .mgdib-table{width:100%;table-layout:fixed;border-collapse:collapse;margin:0;color:var(--mgd-ui-text);}
 .mgd-ui .mgdib-table th{text-align:left;padding:8px;border-bottom:2px solid var(--mgd-ui-border);color:var(--mgd-ui-heading);background:transparent;}

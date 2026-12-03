@@ -3,7 +3,7 @@
  * Plugin Name: MGD Infobanner
  * Plugin URI: https://theme.michael-gahn.de/plugins/mgd-infobanner
  * Description: Info-Banner mit Text und Knopf, automatisch auf der Seite oder per Shortcode.
- * Version: 1.2.0
+ * Version: 1.3.0
  * Requires at least: 6.5
  * Requires PHP: 8.1
  * Author: Michael Gahn DESIGN
@@ -22,7 +22,7 @@ use Mgd\Infobanner\Kit\Platform\WordPress\{Setup, Tools};
 defined('ABSPATH') || exit;
 
 // Version - muss gleich sein wie oben im Kopf + CHANGELOG
-const VERSION = '1.2.0';
+const VERSION = '1.3.0';
 const MAIN_FILE = __FILE__;
 
 require_once __DIR__ . '/src/autoload.php';
@@ -36,7 +36,9 @@ require_once __DIR__ . '/src/autoload.php';
     Setup::tools(__FILE__, 'mgd-infobanner-woocommerce', 'wordpress', VERSION, 'MGD Infobanner', $updater, [
         'slug' => 'plugin-infobanner-woocommerce', // Katalog Kennung
         'repo' => 'MGD-Infobanner-WooCommerce',
-        'settings' => ['page' => Admin::PAGE, 'title' => 'Infobanner', 'cap' => 'manage_options', 'render' => [Admin::class, 'page']],
+        'settings' => ['page' => Admin::PAGE, 'title' => 'Infobanner', 'cap' => 'manage_options', 'render' => [Admin::class, 'page'],
+            // Seiten-Kopf baut der Kit
+            'frame' => true, 'intro' => 'Hier stellst du MGD Infobanner ein.'],
         // Lizenz bleibt AUS bis es Pro gibt, dann license auf an + pro mit Berechtigung > Name der Pro-Funktion
         'license' => false,
     ]);

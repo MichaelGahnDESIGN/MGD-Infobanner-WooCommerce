@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Mgd\Infobanner;
 
 use Mgd\Infobanner\Core\AdminForm;
-use Mgd\Infobanner\Kit\Ui\Look;
 
 /**
  * Einstellungsseite unter MGD Tools
@@ -48,10 +47,9 @@ final class Admin
             return;
         }
         $data = Banners::load();
-        echo Look::inline((string) file_get_contents(dirname(__DIR__) . '/assets/infobanner-admin.css')); // phpcs:ignore
+        // Grundfarben + Kopf liefert schon der Kit Rahmen
+        echo '<style>' . str_replace('</', '', (string) file_get_contents(dirname(__DIR__) . '/assets/infobanner-admin.css')) . '</style>'; // phpcs:ignore
         echo '<link rel="stylesheet" href="' . esc_url(plugins_url('assets/infobanner.css', MAIN_FILE) . '?v=' . VERSION) . '">';
-        echo '<div class="wrap mgd-ui"><div class="mgd-ui-head"><div><h1>Infobanner</h1><p>Hinweis-Zeilen mit Text und Knopf, überall auf deiner Seite.</p></div>'
-            . Look::modeSwitch() . '</div><hr class="wp-header-end">'; // fremde WP Hinweise landen hier drunter
         $msg = isset($_GET['mgdib']) ? sanitize_key(wp_unslash($_GET['mgdib'])) : ''; // phpcs:ignore -- nur Anzeige
         if ($msg === 'ok') {
             echo '<p class="mgd-ui-hint" role="status">Gespeichert. Tipp: Nutzt du ein Cache-Plugin, leere einmal den Cache.</p>';
@@ -70,6 +68,6 @@ final class Admin
             wp_timezone(),
             isset($_GET['banner']) ? sanitize_key(wp_unslash($_GET['banner'])) : '' // phpcs:ignore -- nur Anzeige
         );
-        echo '</div><script src="' . esc_url(plugins_url('assets/infobanner-admin.js', MAIN_FILE) . '?v=' . VERSION) . '" defer></script>'; // phpcs:ignore
+        echo '<script src="' . esc_url(plugins_url('assets/infobanner-admin.js', MAIN_FILE) . '?v=' . VERSION) . '" defer></script>'; // phpcs:ignore
     }
 }

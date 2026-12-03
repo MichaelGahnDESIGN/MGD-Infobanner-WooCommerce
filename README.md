@@ -21,7 +21,7 @@ Du kannst einstellen:
 
 ## Installieren
 
-1. Lade die Datei `mgd-infobanner-1.1.0.zip` herunter: https://github.com/MichaelGahnDESIGN/MGD-Infobanner-WooCommerce/releases
+1. Lade die Datei `mgd-infobanner-1.3.0.zip` herunter: https://github.com/MichaelGahnDESIGN/MGD-Infobanner-WooCommerce/releases
 2. Öffne im WordPress-Admin **Plugins → Neues Plugin hinzufügen → Plugin hochladen**.
 3. Wähle die ZIP-Datei aus, klicke auf **Jetzt installieren** und dann auf **Aktivieren**.
 
@@ -102,6 +102,16 @@ Nutzt dein Shop einen Zwischenspeicher, der Seiten länger als einen Tag aufhebt
 | Telefon | `tel:+49123456789` |
 
 Alles andere wird aus Sicherheitsgründen nicht übernommen. Dann erscheint kein Knopf.
+
+## Lizenz: kostenlos
+
+MGD Infobanner kostet nichts. Du findest in WordPress unter **MGD Tools → Lizenz** eine **Free-Lizenz**:
+
+1. Dort stehen deine Domain und deine Installations-ID.
+2. Den **Free-Schlüssel** siehst du erst nach einem Klick auf **Anzeigen** oder **Kopieren**.
+3. Steht da „Noch kein Schlüssel“? Dann schalte **Installation melden** ein. Der Schlüssel kommt bei der ersten Meldung.
+
+Du brauchst den Schlüssel nur, wenn wir dir bei einer Frage helfen sollen. Gib ihn nicht öffentlich weiter.
 
 ## Aktualisieren
 

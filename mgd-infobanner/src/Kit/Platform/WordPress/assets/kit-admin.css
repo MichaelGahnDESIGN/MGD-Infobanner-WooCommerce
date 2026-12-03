@@ -5,10 +5,10 @@
   --mgd-text: #1d1d1f;
   --mgd-muted: #515154;
   --mgd-line: #d2d2d7;
-  --mgd-accent: #0a58ca;
+  --mgd-accent: #ce1517; /* MGD-Rot statt blau */
   --mgd-accent-text: #ffffff;
-  --mgd-focus: #0a58ca;
-  --mgd-warn-bg: #fff4e5;
+  --mgd-focus: #2b2b2b;
+  --mgd-warn-bg: #fff3b0;
   box-sizing: border-box;
   max-width: 960px;
   padding: 16px;

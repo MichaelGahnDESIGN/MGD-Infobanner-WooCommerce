@@ -1,5 +1,11 @@
 # Änderungen
 
+## [1.3.0] - 2026-12-03
+
+- Neuer Baukasten 1.22: Lizenzkarte mit Free-Schlüssel, einheitlicher Seitenkopf, Farben Schwarz/Weiß/Rot.
+- Behoben: Am Handy lag beim Zurückspringen mit der Tastatur das Feld „Zeigen bis“ hinter der Live-Vorschau.
+- Neues Symbol in Schwarz und Weiß.
+
 ## [1.2.0] - 2026-12-03
 
 - Neu: Banner-Übersicht als Tabelle mit kleiner Vorschau, Suche, Filtern, Duplizieren und Mehrfach-Auswahl. Löschen mit Nachfrage (statt Häkchen).
