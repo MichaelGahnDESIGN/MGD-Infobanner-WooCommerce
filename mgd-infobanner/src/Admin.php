@@ -46,7 +46,7 @@ final class Admin
         echo Look::inline((string) file_get_contents(dirname(__DIR__) . '/assets/infobanner-admin.css')); // phpcs:ignore
         echo '<link rel="stylesheet" href="' . esc_url(plugins_url('assets/infobanner.css', MAIN_FILE) . '?v=' . VERSION) . '">';
         echo '<div class="wrap mgd-ui"><div class="mgd-ui-head"><div><h1>Infobanner</h1><p>Hinweis-Zeilen mit Text und Knopf, überall auf deiner Seite.</p></div>'
-            . Look::modeSwitch() . '</div>';
+            . Look::modeSwitch() . '</div><hr class="wp-header-end">'; // fremde WP Hinweise landen hier drunter
         if (isset($_GET['mgdib'])) { // phpcs:ignore -- nur Anzeige
             echo '<p class="mgd-ui-hint" role="status">Gespeichert. Tipp: Nutzt du ein Cache-Plugin, leere einmal den Cache.</p>';
         }
@@ -58,7 +58,8 @@ final class Admin
             admin_url('admin-post.php'),
             $hidden,
             static fn (string $id): string => 'Selbst platzieren: Shortcode <code>[mgd_infobanner id="' . esc_html($id) . '"]</code> in eine Seite oder ein Modul einfügen.',
-            AdminForm::selectorCard($data['sel_header'], $data['sel_footer'])
+            AdminForm::selectorCard($data['sel_header'], $data['sel_footer']),
+            wp_timezone()
         );
         echo '</div><script src="' . esc_url(plugins_url('assets/infobanner-admin.js', MAIN_FILE) . '?v=' . VERSION) . '" defer></script>'; // phpcs:ignore
     }

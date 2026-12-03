@@ -21,7 +21,7 @@ Du kannst einstellen:
 
 ## Installieren
 
-1. Lade die Datei `mgd-infobanner-1.0.0.zip` herunter: https://github.com/MichaelGahnDESIGN/MGD-Infobanner-WooCommerce/releases
+1. Lade die Datei `mgd-infobanner-1.1.0.zip` herunter: https://github.com/MichaelGahnDESIGN/MGD-Infobanner-WooCommerce/releases
 2. Öffne im WordPress-Admin **Plugins → Neues Plugin hinzufügen → Plugin hochladen**.
 3. Wähle die ZIP-Datei aus, klicke auf **Jetzt installieren** und dann auf **Aktivieren**.
 
@@ -59,6 +59,21 @@ Ein eigenes Banner direkt im Befehl:
 | `vorlage` | `orange`, `anthrazit`, `blau`, `gruen`, `rot`, `hell` |
 | `verlauf` | `kein`, `mitte`, `quer`, `schraeg`, `hoch` |
 | `farbe`, `farbe2`, `schrift`, `knopf`, `knopfschrift` | eigene Farben, zum Beispiel `#ff7a00` |
+
+## Zeitraum: dauerhaft oder von bis
+
+Du kannst mehrere Banner anlegen. Jedes hat seinen eigenen Zeitraum.
+
+- **Beide Felder leer:** Das Banner bleibt dauerhaft.
+- **Nur „ab“:** Es erscheint ab diesem Zeitpunkt.
+- **Nur „bis“:** Es verschwindet nach diesem Zeitpunkt.
+- Auf der Banner-Seite gibt es je Banner die Felder **Zeigen ab** und **Zeigen bis**.
+- Im Shortcode geht das so: `[mgd_infobanner text="Winteraktion" von="05.12.2026 10:00" bis="31.12.2026"]`
+- Nur ein Datum ohne Uhrzeit: **von** beginnt um 0:00 Uhr, **bis** endet um 23:59 Uhr.
+- Ist ein Datum falsch geschrieben, zeigt der Shortcode nichts.
+- Die Uhrzeit ist die aus den WordPress-Einstellungen (Zeitzone).
+
+Nutzt dein Shop einen Zwischenspeicher, der Seiten länger als einen Tag aufhebt, leere ihn, wenn ein neues Banner pünktlich erscheinen soll.
 
 ## Welche Links sind erlaubt?
 

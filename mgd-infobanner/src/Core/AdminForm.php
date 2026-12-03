@@ -76,7 +76,7 @@ final class AdminForm
      * @param string $hidden fertige versteckte Felder (Nonce / Token), kommt vom System
      * @param callable(string):string $howto Anleitung zum selber platzieren, bekommt die ID, liefert HTML
      */
-    public static function render(array $banners, string $action, string $hidden, callable $howto, string $extra = ''): string
+    public static function render(array $banners, string $action, string $hidden, callable $howto, string $extra = '', ?\DateTimeZone $zone = null): string
     {
         $banners = Config::sanitizeList($banners);
         $target = $action !== '' ? ' action="' . self::esc($action) . '"' : '';
@@ -87,7 +87,7 @@ final class AdminForm
             $html .= '<div class="mgd-ui-card"><h2>Noch kein Banner</h2><p>Mit „Banner hinzufügen“ legst du das erste an. Es ist schon wie die orangene Zeile über dem Footer vorbereitet.</p></div>';
         }
         foreach ($banners as $i => $b) {
-            $html .= self::card($i, $b, $howto, $i === 0 || !$b['active']);
+            $html .= self::card($i, $b, $howto, $i === 0 || !$b['active'], $zone);
         }
         $html .= $extra . '<div class="mgdib-actions"><button type="submit" name="save" value="1" class="mgd-ui-btn mgd-ui-btn--primary">Speichern</button>';
         if (count($banners) < Config::MAX_BANNERS) {
@@ -98,16 +98,25 @@ final class AdminForm
     }
 
     /** @param array<string,mixed> $b */
-    private static function card(int $i, array $b, callable $howto, bool $open): string
+    private static function card(int $i, array $b, callable $howto, bool $open, ?\DateTimeZone $zone): string
     {
         $n = "banner[$i]";
         $title = $b['name'] !== '' ? $b['name'] : 'Banner ' . $b['id'];
-        $pill = $b['active'] ? '<span class="mgd-ui-pill mgd-ui-pill--ok">Aktiv</span>' : '<span class="mgd-ui-pill">Aus</span>';
+        $state = Config::schedule($b, null, $zone);
+        $pill = match (true) {
+            !$b['active'] => '<span class="mgd-ui-pill">Aus</span>',
+            $state === 'planned' => '<span class="mgd-ui-pill">Geplant</span>',
+            $state === 'expired' => '<span class="mgd-ui-pill">Abgelaufen</span>',
+            $state === 'invalid' => '<span class="mgd-ui-pill">Zeitraum prüfen</span>',
+            default => '<span class="mgd-ui-pill mgd-ui-pill--ok">Aktiv</span>',
+        };
         $h = '<details class="mgd-ui-card mgdib-card"' . ($open ? ' open' : '') . '><summary><span class="mgdib-title">' . self::esc($title) . '</span> ' . $pill . '</summary>';
         $h .= '<input type="hidden" name="' . $n . '[id]" value="' . self::esc($b['id']) . '">';
 
         $preview = $b;
         $preview['closable'] = false;
+        // Vorschau auch wenn zeitlich noch nicht dran
+        $preview['start'] = $preview['end'] = '';
         $h .= '<div class="mgdib-preview" data-mgdib-preview inert>' . Renderer::render($preview) . '</div>';
         foreach (Config::contrastWarnings($b) as $w) {
             $h .= '<p class="mgd-ui-wait" role="status">' . self::esc($w) . '</p>';
@@ -125,6 +134,15 @@ final class AdminForm
             $h .= '<p class="mgd-ui-wait" role="status">Der Knopf wird noch nicht angezeigt: Es fehlt ein gültiger Link.</p>';
         }
         $h .= self::check($n, 'button_new_tab', 'Link in neuem Tab öffnen', $b['button_new_tab']);
+
+        $h .= '<h3>Zeitraum</h3><div class="mgdib-grid">';
+        $h .= self::when($n, 'start', 'Zeigen ab (leer = sofort)', $b['start']);
+        $h .= self::when($n, 'end', 'Zeigen bis (leer = dauerhaft)', $b['end']);
+        $h .= '</div><p>Beide Felder leer lassen: Das Banner bleibt dauerhaft. Es gilt die Uhrzeit vom Shop'
+            . ' (Zeitzone ' . self::esc($zone?->getName() ?? date_default_timezone_get()) . ').</p>';
+        if ($state === 'invalid') {
+            $h .= '<p class="mgd-ui-wait" role="status">Das Ende liegt vor dem Anfang, deshalb wird das Banner nicht angezeigt.</p>';
+        }
 
         $h .= '<h3>Platz</h3><div class="mgdib-grid">';
         $h .= self::select($n, 'position', 'Wo soll das Banner erscheinen?', $b['position']);
@@ -151,6 +169,12 @@ final class AdminForm
     private static function input(string $n, string $key, string $label, string $value, int $max): string
     {
         return '<label><span>' . self::esc($label) . '</span><input type="text" name="' . $n . '[' . $key . ']" value="' . self::esc($value) . '" maxlength="' . $max . '" data-mgdib-field="' . $key . '"></label>';
+    }
+
+    // Datum + Uhrzeit Feld
+    private static function when(string $n, string $key, string $label, string $value): string
+    {
+        return '<label><span>' . self::esc($label) . '</span><input type="datetime-local" name="' . $n . '[' . $key . ']" value="' . self::esc(substr($value, 0, 16)) . '" min="2000-01-01T00:00" max="2100-12-31T23:59"></label>';
     }
 
     private static function select(string $n, string $key, string $label, string $value): string

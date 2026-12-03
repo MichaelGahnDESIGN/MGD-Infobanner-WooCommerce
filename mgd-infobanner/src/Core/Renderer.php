@@ -9,14 +9,28 @@ namespace Mgd\Infobanner\Core;
  */
 final class Renderer
 {
+    // so lange vorher liegt ein geplantes Banner schon versteckt in der Seite (wegen Cache)
+    private const LEAD = 86400;
+
     /**
      * @param array<string,mixed> $banner
      * @param bool $global Banner aus dem Backend (bekommt Positions-Merkmal)
+     * @param int|null $now Unix Zeit, leer = jetzt
+     * @param \DateTimeZone|null $zone Zeitzone vom Shop
      */
-    public static function render(array $banner, bool $global = false): string
+    public static function render(array $banner, bool $global = false, ?int $now = null, ?\DateTimeZone $zone = null): string
     {
         $b = Config::sanitize($banner);
         if ($b['prefix'] === '' && $b['text'] === '') {
+            return '';
+        }
+        $now ??= time();
+        $state = Config::schedule($b, $now, $zone);
+        if ($state === 'expired' || $state === 'invalid') {
+            return '';
+        }
+        $from = Config::timestamp($b['start'], $zone);
+        if ($state === 'planned' && $from - $now > self::LEAD) {
             return '';
         }
         $classes = 'mgdib mgdib--' . $b['layout'];
@@ -32,6 +46,14 @@ final class Renderer
             $classes .= ' mgdib--closable';
             // Merker hängt am Inhalt, neuer Text = Banner wieder da
             $attr .= ' data-mgdib-key="' . substr(hash('sha256', $b['prefix'] . '|' . $b['text'] . '|' . $b['button_label'] . '|' . $b['button_url']), 0, 16) . '"';
+        }
+        /* Zeitraum für das JS */
+        if ($state === 'planned') {
+            $attr .= ' data-mgdib-from="' . $from . '" hidden';
+        }
+        $until = Config::timestamp($b['end'], $zone);
+        if ($until !== null) {
+            $attr .= ' data-mgdib-until="' . $until . '"';
         }
         $label = rtrim($b['prefix'], ': ');
         $label = $label !== '' ? $label : 'Hinweis';

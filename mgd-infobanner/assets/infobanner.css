@@ -22,6 +22,7 @@
 .mgdib[hidden]{display:none;}
 /* unten festgeklebt */
 .mgdib-dock{position:fixed;left:0;right:0;bottom:0;z-index:9990;max-height:60vh;overflow:auto;box-shadow:0 -4px 18px rgba(0,0,0,.2);}
+.mgdib-dock[hidden]{display:none;}
 @media (max-width:600px){
 .mgdib{padding:14px 14px;font-size:15px;}
 .mgdib .mgdib__in{flex-direction:column;gap:10px;}
@@ -32,4 +33,6 @@
 @media (prefers-reduced-motion:reduce){.mgdib a.mgdib__btn{transition:none;}.mgdib a.mgdib__btn:hover{transform:none;}}
 @media print{.mgdib,.mgdib-dock{display:none !important;}}
 /* direkt am Footer, kein Spalt vom Theme */
-[data-mgdib-slot="above_footer"]+footer,.mgdib[data-mgdib-pos="above_footer"]+footer{margin-top:0!important;}
+.mgdib[data-mgdib-pos="above_footer"]:not([hidden])~footer{margin-top:0!important;}
+/* WP Slot, eigene Regel falls Browser kein :has kann */
+[data-mgdib-slot="above_footer"]:has(.mgdib:not([hidden]))+footer{margin-top:0!important;}

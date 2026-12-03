@@ -16,7 +16,7 @@ final class Shortcode
     private const MAP = [
         'titel' => 'prefix', 'text' => 'text', 'button' => 'button_label', 'link' => 'button_url', 'neuertab' => 'button_new_tab',
         'schliessbar' => 'closable', 'layout' => 'layout', 'verlauf' => 'gradient', 'farbe' => 'color1', 'farbe2' => 'color2',
-        'schrift' => 'text_color', 'knopf' => 'button_bg', 'knopfschrift' => 'button_color',
+        'schrift' => 'text_color', 'knopf' => 'button_bg', 'knopfschrift' => 'button_color', 'von' => 'start', 'bis' => 'end',
     ];
     private const LAYOUTS = ['mittig' => 'center', 'links' => 'left', 'geteilt' => 'split', 'untereinander' => 'stack'];
     private const GRADIENTS = ['kein' => 'none', 'mitte' => 'middle', 'quer' => 'horizontal', 'schraeg' => 'diagonal', 'hoch' => 'vertical'];
@@ -54,10 +54,16 @@ final class Shortcode
         if (isset($atts['farbe']) && !isset($atts['farbe2']) && !isset($atts['verlauf'])) {
             $banner['gradient'] = 'none';
         }
-        $html = Renderer::render($banner);
+        // Datum falsch geschrieben > lieber nix zeigen als für immer
+        foreach (['von' => false, 'bis' => true] as $att => $isEnd) {
+            if (isset($atts[$att]) && $atts[$att] !== '' && Config::date($banner[$att === 'von' ? 'start' : 'end'], $isEnd) === '') {
+                return '';
+            }
+        }
+        $html = Renderer::render($banner, false, time(), wp_timezone());
         if ($html !== '') {
             wp_enqueue_style('mgd-infobanner');
-            if (Config::bool($banner['closable'])) {
+            if (Config::bool($banner['closable']) || str_contains($html, 'data-mgdib-')) {
                 wp_enqueue_script('mgd-infobanner');
             }
         }

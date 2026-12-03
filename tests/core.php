@@ -86,5 +86,30 @@ $form = AdminForm::render([['text' => '</textarea><script>x</script>', 'name' =>
 $ok(!str_contains($form, '<script>'), 'Formular maskiert');
 $ok(substr_count($form, 'name="save"') === 2, 'Speichern Knopf');
 
+// Zeitraum von / bis
+$tz = new DateTimeZone('Europe/Berlin');
+$ok(Config::date('2026-12-05T10:30') === '2026-12-05T10:30' && Config::date('2026-12-05 10:30:00') === '2026-12-05T10:30', 'Datum Formular');
+$ok(Config::date('05.12.2026 10:30 Uhr') === '2026-12-05T10:30' && Config::date('5.12.2026') === '2026-12-05T00:00' && Config::date('2026-12-31', true) === '2026-12-31T23:59', 'Datum deutsch / nur Tag');
+$ok(Config::date('2026-12-05T09:00:00.000+00:00') === '2026-12-05T09:00+00:00', 'Datum Shopware');
+foreach (['morgen', '31.02.2026', '2026-13-01', '2026-12-05T25:00', '1999-01-01', '"><b>', ['x']] as $bad) {
+    $ok(Config::date($bad) === '', 'Datum abgelehnt: ' . json_encode($bad));
+}
+$ok(Config::timestamp('2026-12-05T10:00', $tz) === Config::timestamp('2026-12-05T09:00+00:00', $tz), 'Zeitzone');
+$now = Config::timestamp('2026-12-10T12:00', $tz);
+$z = static fn (string $start, string $end): array => ['active' => 1, 'text' => 'Zeit', 'start' => $start, 'end' => $end];
+$ok(Config::schedule($z('', ''), $now, $tz) === 'running' && !str_contains(Renderer::render($z('', ''), false, $now, $tz), 'data-mgdib-'), 'dauerhaft');
+$run = Renderer::render($z('2026-12-01T00:00', '2026-12-20T00:00'), false, $now, $tz);
+$ok(str_contains($run, 'data-mgdib-until="') && !str_contains($run, ' hidden') && !str_contains($run, 'data-mgdib-from'), 'läuft gerade');
+$ok(Renderer::render($z('', '2026-12-10T12:00'), false, $now, $tz) === '', 'abgelaufen');
+$ok(Renderer::render($z('2026-12-12T00:00', ''), false, $now, $tz) === '', 'erst übermorgen');
+$soon = Renderer::render($z('2026-12-10T20:00', ''), false, $now, $tz);
+$ok(str_contains($soon, 'data-mgdib-from="') && str_contains($soon, ' hidden'), 'startet bald = versteckt');
+$ok(Config::schedule($z('2026-12-20T00:00', '2026-12-01T00:00'), $now, $tz) === 'invalid' && Renderer::render($z('2026-12-20T00:00', '2026-12-01T00:00'), false, $now, $tz) === '', 'Ende vor Anfang');
+$ok(count(Placement::collect([$z('', '2026-12-01T00:00'), $z('2026-12-01T00:00', '')], false, false, $now, $tz)) === 1, 'Platzierung mit Zeitraum');
+$ok(substr_count(Placement::collect([$z('', ''), $z('', '2026-12-20T00:00')], false, false, $now, $tz)['above_footer'], 'class="mgdib ') === 2, 'mehrere Banner');
+$form = AdminForm::render([$z('2020-01-01T00:00', '2020-02-01T00:00'), $z('2090-01-01T00:00', '')], '', '', static fn (string $id): string => '', '', $tz);
+$ok(str_contains($form, 'Abgelaufen') && str_contains($form, 'Geplant') && str_contains($form, 'value="2090-01-01T00:00"') && str_contains($form, 'Europe/Berlin'), 'Formular Zeitraum');
+$ok(substr_count($form, 'class="mgdib mgdib--') === 2, 'Vorschau auch ausserhalb vom Zeitraum');
+
 echo $fails === 0 ? "OK $count Tests\n" : "$fails von $count fehlgeschlagen\n";
 exit($fails === 0 ? 0 : 1);

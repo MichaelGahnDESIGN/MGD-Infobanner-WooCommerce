@@ -13,7 +13,7 @@ final class Placement
      * @param list<array<string,mixed>> $banners
      * @return array<string,string> Position => fertiges HTML
      */
-    public static function collect(array $banners, bool $isHome, bool $isCheckout): array
+    public static function collect(array $banners, bool $isHome, bool $isCheckout, ?int $now = null, ?\DateTimeZone $zone = null): array
     {
         $out = [];
         foreach (Config::sanitizeList($banners) as $b) {
@@ -23,7 +23,7 @@ final class Placement
             if (($b['visibility'] === 'home' && !$isHome) || ($b['visibility'] === 'no_checkout' && $isCheckout)) {
                 continue;
             }
-            $html = Renderer::render($b, true);
+            $html = Renderer::render($b, true, $now, $zone);
             if ($html !== '') {
                 $out[$b['position']] = ($out[$b['position']] ?? '') . $html;
             }

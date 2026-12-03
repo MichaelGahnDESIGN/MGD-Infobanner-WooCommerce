@@ -37,6 +37,8 @@ final class Config
             'button_url' => '',
             'button_new_tab' => false,
             'closable' => false,
+            'start' => '',
+            'end' => '',
             'gradient' => 'middle',
             'color1' => '#ff9d24',
             'color2' => '#ff7a00',
@@ -82,6 +84,8 @@ final class Config
             $out[$key] = self::color($in[$key] ?? '', $d[$key]);
         }
         $out['button_url'] = self::url($in['button_url'] ?? '');
+        $out['start'] = self::date($in['start'] ?? '');
+        $out['end'] = self::date($in['end'] ?? '', true);
 
         return $out;
     }
@@ -199,6 +203,63 @@ final class Config
         $v = is_string($value) ? trim($value) : '';
 
         return preg_match('/^[A-Za-z0-9#.\-_ >\[\]="\']{1,120}$/D', $v) === 1 ? $v : '';
+    }
+
+    /**
+     * Zeitpunkt für "Zeigen ab / bis": 2026-12-05T10:00, 05.12.2026 10:00 oder nur Datum
+     * Rückgabe '' = leer oder Quatsch
+     */
+    public static function date(mixed $value, bool $isEnd = false): string
+    {
+        $v = is_scalar($value) ? trim((string) $value) : '';
+        if (preg_match('/^(\d{4})-(\d\d)-(\d\d)(?:[T ](\d\d):(\d\d)(?::\d\d(?:\.\d+)?)?(Z|[+-]\d\d:?\d\d)?)?$/D', $v, $m) === 1) {
+            [$y, $mon, $day, $h, $min, $zone] = [(int) $m[1], (int) $m[2], (int) $m[3], $m[4] ?? '', $m[5] ?? '', $m[6] ?? ''];
+        } elseif (preg_match('/^(\d{1,2})\.(\d{1,2})\.(\d{4})(?:,?\s+(\d{1,2}):(\d\d))?(?:\s*Uhr)?$/D', $v, $m) === 1) {
+            [$y, $mon, $day, $h, $min, $zone] = [(int) $m[3], (int) $m[2], (int) $m[1], $m[4] ?? '', $m[5] ?? '', ''];
+        } else {
+            return '';
+        }
+        // nur Datum: Anfang = Tagesbeginn, Ende = Tagesende
+        $h = $h === '' ? ($isEnd ? 23 : 0) : (int) $h;
+        $min = $min === '' ? ($isEnd ? 59 : 0) : (int) $min;
+        if ($y < 2000 || $y > 2100 || !checkdate($mon, $day, $y) || $h > 23 || $min > 59) {
+            return '';
+        }
+
+        return sprintf('%04d-%02d-%02dT%02d:%02d', $y, $mon, $day, $h, $min) . $zone;
+    }
+
+    // Unix Zeit, ohne Zeitzone im Wert gilt die vom Shop
+    public static function timestamp(string $date, ?\DateTimeZone $zone = null): ?int
+    {
+        if ($date === '') {
+            return null;
+        }
+        try {
+            return (new \DateTimeImmutable($date, $zone))->getTimestamp();
+        } catch (\Exception) {
+            return null;
+        }
+    }
+
+    /**
+     * Wo steht das Banner zeitlich: running, planned, expired oder invalid (Ende vor Anfang)
+     *
+     * @param array<string,mixed> $banner
+     */
+    public static function schedule(array $banner, ?int $now = null, ?\DateTimeZone $zone = null): string
+    {
+        $now ??= time();
+        $start = self::timestamp(self::date($banner['start'] ?? ''), $zone);
+        $end = self::timestamp(self::date($banner['end'] ?? '', true), $zone);
+        if ($start !== null && $end !== null && $end <= $start) {
+            return 'invalid';
+        }
+        if ($end !== null && $now >= $end) {
+            return 'expired';
+        }
+
+        return $start !== null && $now < $start ? 'planned' : 'running';
     }
 
     public static function bool(mixed $value): bool

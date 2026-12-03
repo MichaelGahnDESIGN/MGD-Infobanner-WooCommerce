@@ -39,7 +39,7 @@ final class Frontend
     {
         if (self::$parts === null) {
             $checkout = (function_exists('is_checkout') && is_checkout()) || (function_exists('is_cart') && is_cart());
-            self::$parts = Placement::collect(Banners::load()['banners'], is_front_page(), $checkout);
+            self::$parts = Placement::collect(Banners::load()['banners'], is_front_page(), $checkout, time(), wp_timezone());
         }
 
         return self::$parts;
