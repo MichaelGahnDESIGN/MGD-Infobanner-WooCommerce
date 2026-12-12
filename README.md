@@ -21,7 +21,7 @@ Du kannst einstellen:
 
 ## Installieren
 
-1. Lade die Datei `mgd-infobanner-1.3.0.zip` herunter: https://github.com/MichaelGahnDESIGN/MGD-Infobanner-WooCommerce/releases
+1. Lade die Datei `mgd-infobanner-1.3.1.zip` herunter: https://github.com/MichaelGahnDESIGN/MGD-Infobanner-WooCommerce/releases
 2. Öffne im WordPress-Admin **Plugins → Neues Plugin hinzufügen → Plugin hochladen**.
 3. Wähle die ZIP-Datei aus, klicke auf **Jetzt installieren** und dann auf **Aktivieren**.
 

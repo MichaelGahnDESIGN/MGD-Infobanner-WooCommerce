@@ -1,5 +1,11 @@
 # Änderungen
 
+## [1.3.1] - 2026-12-12
+
+- Neuer Kasten "MGD Tools" unter Dashboard > Aktualisierungen: nach MGD-Updates suchen und die Seite mit einem Klick im Lizenzsystem eintragen (Baukasten 1.23.0).
+- Der Kasten zeigt, ob die Domain bestätigt ist und welche privaten Produkte noch keine Freigabe haben.
+- Aufräumarbeiten.
+
 ## [1.3.0] - 2026-12-03
 
 - Neuer Baukasten 1.22: Lizenzkarte mit Free-Schlüssel, einheitlicher Seitenkopf, Farben Schwarz/Weiß/Rot.
