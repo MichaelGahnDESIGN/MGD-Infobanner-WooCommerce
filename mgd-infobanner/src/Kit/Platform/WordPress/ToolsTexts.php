@@ -49,6 +49,8 @@ final class ToolsTexts
     public const LIC_NONE = \Mgd\Infobanner\Kit\License\LicenseCardTexts::NONE;
     public const LIC_NOT_INCLUDED = \Mgd\Infobanner\Kit\License\LicenseCardTexts::NOT_INCLUDED;
     public const LIC_GRACE = \Mgd\Infobanner\Kit\License\LicenseCardTexts::GRACE;
+    // Wasserzeichen im Pro-Paket, nur die letzten 4 Zeichen
+    public const LIC_WATERMARK = \Mgd\Infobanner\Kit\License\LicenseCardTexts::WATERMARK;
     public const LIC_NO_PRO = \Mgd\Infobanner\Kit\License\LicenseCardTexts::NO_PRO;
     public const LIC_CHECKED = 'Lizenz geprüft am %s. Das Ergebnis wird bis zu 24 Stunden gespeichert.';
     // gleicher Text wie auf der Karte in Weitere Plugins
