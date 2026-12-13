@@ -1,5 +1,11 @@
 # Änderungen
 
+## [1.3.4] - 2026-12-13
+
+- Neu: Unter MGD Tools gibt es jetzt die Seite "Konfiguration". Du kannst deine Einstellungen als Datei sichern und wieder einspielen. Vor dem Einspielen siehst du, was sich ändert, und kannst jede Änderung einzeln annehmen. Der alte Stand wird als Snapshot gesichert (die letzten 10). Lizenzschlüssel und Zugangsdaten sind nie in der Datei.
+- Wichtig: In dieser ersten Stufe werden nur die Einstellungen "eigene Stelle" für Header und Footer gesichert. Die Banner selbst (Texte, Farben, Links) noch nicht.
+- Neuer Baukasten 1.26.0.
+
 ## [1.3.3] - 2026-12-13
 
 - Neuer Baukasten 1.25.0: Wenn der Lizenzserver mal nicht erreichbar ist, bleibt Pro jetzt 7 Tage lang an (vorher 2 Tage). Danach läuft das Plugin mit den Free-Funktionen weiter.

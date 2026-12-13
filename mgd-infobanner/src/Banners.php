@@ -19,21 +19,28 @@ final class Banners
         $raw = get_option(self::OPTION, []);
         $raw = is_array($raw) ? $raw : [];
 
+        return self::clean($raw);
+    }
+
+    /**
+     * Alles durch die Bereinigung - auch für Konfig Import (MGD Tools > Konfiguration)
+     *
+     * @param array<string,mixed> $data
+     * @return array{banners:list<array<string,mixed>>,sel_header:string,sel_footer:string}
+     */
+    public static function clean(array $data): array
+    {
         return [
-            'banners' => Config::sanitizeList($raw['banners'] ?? []),
-            'sel_header' => Config::selector($raw['sel_header'] ?? ''),
-            'sel_footer' => Config::selector($raw['sel_footer'] ?? ''),
+            'banners' => Config::sanitizeList($data['banners'] ?? []),
+            'sel_header' => Config::selector($data['sel_header'] ?? ''),
+            'sel_footer' => Config::selector($data['sel_footer'] ?? ''),
         ];
     }
 
     /** @param array<string,mixed> $data */
     public static function save(array $data): void
     {
-        update_option(self::OPTION, [
-            'banners' => Config::sanitizeList($data['banners'] ?? []),
-            'sel_header' => Config::selector($data['sel_header'] ?? ''),
-            'sel_footer' => Config::selector($data['sel_footer'] ?? ''),
-        ], true);
+        update_option(self::OPTION, self::clean($data), true);
     }
 
     /** @return array<string,mixed>|null */

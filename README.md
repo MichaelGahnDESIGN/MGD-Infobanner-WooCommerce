@@ -19,9 +19,14 @@ Du kannst einstellen:
 - Anordnung: mittig, links, Text links und Knopf rechts, oder untereinander
 - ob Besucher das Banner schließen dürfen
 
+## Neu in 1.3.4
+
+- Neue Seite **MGD Tools → Konfiguration**: Einstellungen als Datei sichern, wieder einspielen (mit Vorschau, jede Änderung einzeln annehmen) und per Snapshot zurückgehen. Lizenzschlüssel und Zugangsdaten sind nie in der Datei.
+- Gesichert werden in dieser ersten Stufe nur die Einstellungen "eigene Stelle" für Header und Footer, die Banner selbst noch nicht.
+
 ## Installieren
 
-1. Lade die Datei `mgd-infobanner-1.3.3.zip` herunter: https://github.com/MichaelGahnDESIGN/MGD-Infobanner-WooCommerce/releases
+1. Lade die Datei `mgd-infobanner-1.3.4.zip` herunter: https://github.com/MichaelGahnDESIGN/MGD-Infobanner-WooCommerce/releases
 2. Öffne im WordPress-Admin **Plugins → Neues Plugin hinzufügen → Plugin hochladen**.
 3. Wähle die ZIP-Datei aus, klicke auf **Jetzt installieren** und dann auf **Aktivieren**.
 

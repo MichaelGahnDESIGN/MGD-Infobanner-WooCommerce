@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "product": "mgd-infobanner-woocommerce",
+  "options": [
+    {
+      "id": "sel_header",
+      "type": "string",
+      "default": "",
+      "maxLength": 120,
+      "exportable": true
+    },
+    {
+      "id": "sel_footer",
+      "type": "string",
+      "default": "",
+      "maxLength": 120,
+      "exportable": true
+    }
+  ]
+}
