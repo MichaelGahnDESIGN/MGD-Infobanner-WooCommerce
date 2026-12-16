@@ -56,7 +56,7 @@ $banner = array('id' => 'a1', 'name' => 'Test', 'text' => 'Hallo', 'active' => t
 $st = new Mem();
 $st->v = Banners::clean(array('banners' => array($banner), 'sel_header' => '#masthead', 'sel_footer' => 'footer.site'));
 $svc = new ConfigService($cat, $st, null, static fn (array $w): ?array => Banners::clean($w));
-$r = $svc->export('wordpress', '1.3.4');
+$r = $svc->export('wordpress', '1.3.5');
 $json = ConfigFile::toJson($r['file']);
 check(str_contains($json, '#masthead') && str_contains($json, 'footer.site'), 'Selektoren im Export');
 check(!str_contains($json, 'Hallo') && !str_contains($json, 'banners'), 'Banner nicht im Export');
