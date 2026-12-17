@@ -10,8 +10,8 @@ namespace Mgd\Infobanner\Core;
 final class AdminForm
 {
     public const LABELS = [
-        'position' => ['above_footer' => 'Direkt über dem Footer', 'below_header' => 'Unter dem Header (Menü)', 'top' => 'Ganz oben auf der Seite', 'bottom_fixed' => 'Unten am Bildschirm festgeklebt', 'none' => 'Nicht automatisch (nur selbst platzieren)'],
-        'pages' => ['home' => 'Startseite', 'product' => 'Artikel-Seiten', 'category' => 'Kategorie-Seiten', 'content' => 'Inhalts-Seiten (zum Beispiel Kontakt)', 'account' => 'Kundenkonto und Anmeldung', 'checkout' => 'Warenkorb und Kasse'],
+        'position' => ['above_footer' => 'Direkt über dem Footer', 'below_header' => 'Unter dem Header (Menü)', 'top' => 'Ganz oben auf der Seite', 'bottom_fixed' => 'Unten am Bildschirm festgeklebt', 'product_before_buy' => 'Artikelseite: vor dem Kaufbereich', 'product_after_buy' => 'Artikelseite: nach dem Kaufbereich', 'cart_before_items' => 'Warenkorb: oberhalb der Artikel', 'cart_after_items' => 'Warenkorb: unterhalb der Artikel', 'none' => 'Nicht automatisch (nur selbst platzieren)'],
+        'pages' => ['home' => 'Startseite', 'product' => 'Artikel-Seiten', 'category' => 'Kategorie-Seiten', 'content' => 'Inhalts-Seiten (zum Beispiel Kontakt)', 'account' => 'Kundenkonto und Anmeldung', 'cart' => 'Warenkorbseite', 'checkout' => 'Warenkorb und Kasse'],
         'layout' => ['center' => 'Mittig: Text und Knopf nebeneinander', 'left' => 'Linksbündig', 'split' => 'Text links, Knopf rechts', 'stack' => 'Mittig: Knopf unter dem Text'],
         'gradient' => ['middle' => 'Verlauf: außen Farbe 1, Mitte Farbe 2', 'horizontal' => 'Verlauf von links nach rechts', 'diagonal' => 'Verlauf schräg', 'vertical' => 'Verlauf von oben nach unten', 'none' => 'Kein Verlauf (nur Farbe 1)'],
     ];

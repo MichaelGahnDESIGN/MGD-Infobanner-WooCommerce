@@ -36,3 +36,6 @@
 .mgdib[data-mgdib-pos="above_footer"]:not([hidden])~footer{margin-top:0!important;}
 /* WP Slot, eigene Regel falls Browser kein :has kann */
 [data-mgdib-slot="above_footer"]:has(.mgdib:not([hidden]))+footer{margin-top:0!important;}
+
+/* Abstand für Banner im Kaufbereich und auf der Warenkorbseite. */
+.mgdib[data-mgdib-pos^="product_"], .mgdib[data-mgdib-pos^="cart_"] { margin-block: .875rem; }

@@ -19,6 +19,10 @@ Du kannst einstellen:
 - Anordnung: mittig, links, Text links und Knopf rechts, oder untereinander
 - ob Besucher das Banner schließen dürfen
 
+## Infotext bei Produkten und im Warenkorb
+
+Aktiviere ein Banner und wähle unter **Position** den Platz vor oder nach dem Kaufbereich auf einer Artikelseite oder oberhalb oder unterhalb des Warenkorbinhalts. Du kannst Text, Gestaltung und Zeitfenster wie bei den übrigen Bannern einstellen. Für beide Seiten legst du zwei Banner an. Die Erweiterung verwendet klassische WooCommerce-Hooks und Einbaupunkte der WooCommerce-Produkt- und Warenkorbblöcke.
+
 ## Neu in 1.3.4
 
 - Neue Seite **MGD Tools → Konfiguration**: Einstellungen als Datei sichern, wieder einspielen (mit Vorschau, jede Änderung einzeln annehmen) und per Snapshot zurückgehen. Lizenzschlüssel und Zugangsdaten sind nie in der Datei.

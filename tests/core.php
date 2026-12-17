@@ -148,5 +148,15 @@ $form = AdminForm::render([$z('2020-01-01T00:00', '2020-02-01T00:00'), $z('2090-
 $ok(str_contains($form, 'Abgelaufen') && str_contains($form, 'Geplant') && str_contains($form, 'value="2090-01-01T00:00"') && str_contains($form, 'Europe/Berlin'), 'Formular Zeitraum');
 $ok(substr_count($form, 'class="mgdib mgdib--') === 4, 'Vorschau auch ausserhalb vom Zeitraum');
 
+
+// Inline-Positionen bleiben auf der Artikel- oder Warenkorbseite.
+$productNotice = ['active' => true, 'text' => '<i>Lieferhinweis</i>', 'position' => 'product_before_buy'];
+$cartNotice = ['active' => true, 'text' => 'Versandhinweis', 'position' => 'cart_before_items'];
+$positions = [$productNotice, $cartNotice];
+$article = Placement::collect($positions, ['types' => ['product']]);
+$ok(array_keys($article) === ['product_before_buy'] && str_contains($article['product_before_buy'], '&lt;i&gt;'), 'Hinweis am Artikel wird positioniert und maskiert');
+$ok(array_keys(Placement::collect($positions, ['types' => ['cart', 'checkout']])) === ['cart_before_items'], 'Hinweis auf der Warenkorbseite');
+$ok(Placement::collect($positions, ['types' => ['checkout']]) === [], 'Keine Hinweisbox im Bestellabschluss');
+
 echo $fails === 0 ? "OK $count Tests\n" : "$fails von $count fehlgeschlagen\n";
 exit($fails === 0 ? 0 : 1);
