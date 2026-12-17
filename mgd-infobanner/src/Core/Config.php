@@ -11,9 +11,9 @@ final class Config
 {
     public const MAX_BANNERS = 25;
 
-    public const POSITIONS = ['above_footer', 'below_header', 'top', 'bottom_fixed', 'none'];
+    public const POSITIONS = ['above_footer', 'below_header', 'top', 'bottom_fixed', 'product_before_buy', 'product_after_buy', 'cart_before_items', 'cart_after_items', 'none'];
     // Seitentypen für "hier zeigen" / "hier nie zeigen"
-    public const PAGES = ['home', 'product', 'category', 'content', 'account', 'checkout'];
+    public const PAGES = ['home', 'product', 'category', 'content', 'account', 'cart', 'checkout'];
     private const MAX_PATHS = 30;
     public const LAYOUTS = ['center', 'left', 'split', 'stack'];
     public const GRADIENTS = ['none', 'middle', 'horizontal', 'diagonal', 'vertical'];

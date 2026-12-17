@@ -24,6 +24,15 @@ final class Placement
             if (!Config::onPage($b, $page)) {
                 continue;
             }
+            // Spezielle Positionen erscheinen ausschließlich auf der zugehörigen Seite.
+            $pageType = match ($b['position']) {
+                'product_before_buy', 'product_after_buy' => 'product',
+                'cart_before_items', 'cart_after_items' => 'cart',
+                default => null,
+            };
+            if ($pageType !== null && !in_array($pageType, $page['types'] ?? [], true)) {
+                continue;
+            }
             $html = Renderer::render($b, true, $now, $zone);
             if ($html !== '') {
                 $out[$b['position']] = ($out[$b['position']] ?? '') . $html;

@@ -23,6 +23,14 @@ final class Frontend
         // vor den Footer Skripten (prio 20), sonst fehlt das JS
         add_action('wp_footer', [self::class, 'footer'], 5);
         add_shortcode('mgd_infobanner', [Shortcode::class, 'render']);
+        // Die klassischen Templates und die Block-Templates liefern eigene Einbaupunkte.
+        add_action('woocommerce_before_add_to_cart_form', [self::class, 'beforeBuy']);
+        add_action('woocommerce_after_add_to_cart_form', [self::class, 'afterBuy']);
+        add_action('woocommerce_before_cart', [self::class, 'beforeCart']);
+        add_action('woocommerce_after_cart', [self::class, 'afterCart']);
+        add_filter('render_block_woocommerce/add-to-cart-form', [self::class, 'productBlock'], 10, 3);
+        add_filter('render_block_woocommerce/add-to-cart-with-options', [self::class, 'productBlock'], 10, 3);
+        add_filter('render_block_woocommerce/cart', [self::class, 'cartBlock']);
     }
 
     public static function assets(): void
@@ -49,7 +57,8 @@ final class Frontend
     private static function page(): array
     {
         $woo = static fn (string $f): bool => function_exists($f) && $f();
-        $checkout = $woo('is_cart') || $woo('is_checkout');
+        $cart = $woo('is_cart');
+        $checkout = $cart || $woo('is_checkout');
         $account = $woo('is_account_page');
         $types = array_keys(array_filter([
             'home' => is_front_page(),
@@ -57,11 +66,60 @@ final class Frontend
             'category' => $woo('is_shop') || $woo('is_product_taxonomy') || is_category() || is_tag(),
             'content' => is_page() && !is_front_page() && !$checkout && !$account,
             'account' => $account,
+            'cart' => $cart,
             'checkout' => $checkout,
         ]));
         $uri = isset($_SERVER['REQUEST_URI']) ? (string) wp_unslash($_SERVER['REQUEST_URI']) : '/'; // phpcs:ignore -- nur Vergleich
 
         return ['types' => $types, 'path' => Config::relativePath($uri, (string) wp_parse_url(home_url('/'), PHP_URL_PATH))];
+    }
+
+    public static function beforeBuy(): void
+    {
+        if (is_singular('product') && (int) get_the_ID() === (int) get_queried_object_id()) {
+            echo self::take('product_before_buy'); // phpcs:ignore -- Renderer maskiert alles
+        }
+    }
+
+    public static function afterBuy(): void
+    {
+        if (is_singular('product') && (int) get_the_ID() === (int) get_queried_object_id()) {
+            echo self::take('product_after_buy'); // phpcs:ignore -- Renderer maskiert alles
+        }
+    }
+
+    public static function beforeCart(): void
+    {
+        echo self::take('cart_before_items'); // phpcs:ignore -- Renderer maskiert alles
+    }
+
+    public static function afterCart(): void
+    {
+        echo self::take('cart_after_items'); // phpcs:ignore -- Renderer maskiert alles
+    }
+
+    public static function productBlock(string $html, array $block, \WP_Block $instance): string
+    {
+        // Andere Produkt-Blöcke auf derselben Seite dürfen die Box nicht übernehmen.
+        $productId = (int) ($instance->context['postId'] ?? get_the_ID());
+        if ($html === '' || !is_singular('product') || $productId !== (int) get_queried_object_id()) {
+            return $html;
+        }
+
+        return self::take('product_before_buy') . $html . self::take('product_after_buy');
+    }
+
+    public static function cartBlock(string $html): string
+    {
+        return $html === '' ? $html : self::take('cart_before_items') . $html . self::take('cart_after_items');
+    }
+
+    private static function take(string $position): string
+    {
+        $html = self::parts()[$position] ?? '';
+        unset(self::$parts[$position]);
+
+        return $html;
     }
 
     public static function top(): void
@@ -78,6 +136,9 @@ final class Frontend
         $data = Banners::load();
         $selectors = ['above_footer' => $data['sel_footer'], 'below_header' => $data['sel_header'], 'top' => '', 'bottom_fixed' => ''];
         foreach (self::parts() as $pos => $html) {
+            if (!array_key_exists($pos, $selectors)) {
+                continue;
+            }
             if ($pos === 'top' && self::$topDone) {
                 continue;
             }
