@@ -148,3 +148,10 @@ Löschst du das Plugin, werden seine Banner und der Eintrag auf theme.michael-ga
 ## Änderungen
 
 Alle Änderungen stehen in [CHANGELOG.md](CHANGELOG.md). Mehr zur Update-Seite: [docs/HANDBUCH.md](docs/HANDBUCH.md).
+
+
+## Lizenzvertrag und Dienste
+
+Lizenz: GPL-2.0-or-later, siehe `LICENSE`. Hinweise zu Marke, Namensnennung und dem offiziellen Update-Service: `MGD-HINWEISE.md`. Updates und Support gibt es optional über ein Konto auf https://theme.michael-gahn.de (Bedingungen: /nutzungsbedingungen). Ohne Konto läuft das Produkt weiter.
+
+_Keine Rechtsberatung._
