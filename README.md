@@ -126,7 +126,7 @@ MGD Infobanner kostet nichts. Du findest in WordPress unter **MGD Tools → Lize
 
 1. Dort stehen deine Domain und deine Installations-ID.
 2. Den **Free-Schlüssel** siehst du erst nach einem Klick auf **Anzeigen** oder **Kopieren**.
-3. Steht da „Noch kein Schlüssel“? Dann schalte **Installation melden** ein. Der Schlüssel kommt bei der ersten Meldung.
+3. Steht da „Noch kein Schlüssel“? Dann schalte **Automatische Updates** ein. Der Schlüssel kommt sofort beim Einschalten.
 
 Du brauchst den Schlüssel nur, wenn wir dir bei einer Frage helfen sollen. Gib ihn nicht öffentlich weiter.
 
@@ -137,9 +137,9 @@ Vor der Installation wird die Datei geprüft (Größe und Prüfsumme).
 
 ## Datenschutz
 
-Das Plugin meldet sich einmal bei theme.michael-gahn.de an und danach höchstens einmal am Tag.
+Automatische Updates sind ab Werk aus. Schaltest du sie ein, meldet sich das Plugin einmal bei theme.michael-gahn.de an und danach höchstens einmal am Tag.
 Gesendet werden nur: Plugin-Name, Version, Shopsystem, die Domain deines Shops und eine zufällige Installations-ID.
-Du kannst das jederzeit abschalten (Schalter „Installation melden“ unter MGD Tools → Übersicht und Updates). Das Plugin funktioniert dann genauso weiter.
+Du kannst das jederzeit abschalten (Schalter „Automatische Updates“ unter MGD Tools → Übersicht und Updates). Das Plugin funktioniert dann genauso weiter.
 
 Schließt ein Besucher ein Banner, merkt sich das nur sein eigener Browser. Es wird kein Cookie gesetzt und nichts gesendet.
 

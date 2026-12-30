@@ -3,7 +3,7 @@
  * Plugin Name: MGD Infobanner
  * Plugin URI: https://theme.michael-gahn.de/plugins/mgd-infobanner
  * Description: Info-Banner mit Text und Knopf, automatisch auf der Seite oder per Shortcode.
- * Version: 1.3.7
+ * Version: 1.3.8
  * Requires at least: 6.5
  * Requires PHP: 8.1
  * Author: Michael Gahn DESIGN
@@ -22,14 +22,14 @@ use Mgd\Infobanner\Kit\Platform\WordPress\{Setup, Tools};
 defined('ABSPATH') || exit;
 
 // Version - muss gleich sein wie oben im Kopf + CHANGELOG
-const VERSION = '1.3.7';
+const VERSION = '1.3.8';
 const MAIN_FILE = __FILE__;
 
 require_once __DIR__ . '/src/autoload.php';
 
 // in Closure, damit nix im globalen Scope rumliegt
 (static function (): void {
-    // Updater + Install-Client (Schalter Installation melden) aus dem Kit, Hinweise landen in MGD Tools
+    // Updater + Install-Client (Schalter Automatische Updates) aus dem Kit, Hinweise landen in MGD Tools
     $updater = Setup::updater(__FILE__, 'mgd-infobanner-woocommerce', 'wordpress', VERSION, 'MGD Infobanner', Tools::url());
 
     // ins gemeinsame Menü MGD Tools: Übersicht+Updates, Lizenz, Weitere Plugins, eigene Seite Infobanner
